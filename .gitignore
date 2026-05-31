@@ -1,0 +1,19 @@
+# Claves / secretos
+secrets/clave.txt
+
+# Logs de render / ejecución
+*.log
+
+# Caché de Quarto / Jupyter
+/.quarto/
+.ipynb_checkpoints/
+
+# Salidas generadas (Quarto/Jupyter): no se versionan porque se regeneran al
+# renderizar y pueden contener datos o credenciales incrustados del render.
+*.html
+*.ipynb
+*_files/
+
+# Cachés de Python
+__pycache__/
+*.pyc

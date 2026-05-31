@@ -1,0 +1,71 @@
+---
+title: 'Datos a partir de Archivos de Excel, Página Web BCH'
+author: Elvis Casco
+execute:
+  echo: false
+  warning: false
+format: 
+  html:
+    toc: true
+    toc-depth: 7
+    warnings: false
+    warning: false
+    message: false
+    echo: true
+    code-tools:
+      source: false
+      toggle: false
+      caption: none
+    code-fold: true
+keep-ipynb: true
+lang: es
+jupyter: julia-1.10
+---
+
+# Librerías
+
+Para generar los datos en una carpeta específica, debe tenerse el contenido de la carpeta "functions" y "data".
+
+Las librerías de R que deben instalarse previamente son:
+
+- readxl
+- rio
+
+```{julia}
+# Usa un entorno de proyecto local y reproducible: las dependencias quedan
+# declaradas en Project.toml/Manifest.toml de esta carpeta. Instala lo que falte
+# y reconstruye el entorno exacto con instantiate().
+# (Dates es librería estándar; Pkg.add la declara como dependencia del proyecto.)
+import Pkg
+Pkg.activate(@__DIR__)
+paquetes_requeridos = ["Chain", "CSV", "DataFrames", "Dates",
+                       "RCall", "StatsBase"]
+deps = Pkg.project().dependencies
+for paquete in paquetes_requeridos
+    if !haskey(deps, paquete)
+        Pkg.add(paquete)
+    end
+end
+Pkg.instantiate()
+
+using Chain,CSV,DataFrames,Dates,RCall,StatsBase
+
+wd = @__DIR__;
+include(wd * "/functions/fn_process.jl");
+include(wd * "/functions/fn_get_data.jl");
+```
+
+```{julia}
+#data = IPC()
+data = get_data()
+CSV.write(
+    wd * "/data/database.csv",
+    data;
+    delim = ";")
+```
+
+# Resultados
+
+```{julia}
+data
+```

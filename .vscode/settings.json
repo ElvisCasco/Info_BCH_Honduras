@@ -1,0 +1,14 @@
+{
+    // Evita que la extensión de Python inyecte el comando de activación de su
+    // entorno (Set-ExecutionPolicy ... ; & activate.ps1) dentro de la terminal
+    // de R, lo que corrompía el parser de R (errores "unexpected ')'" / "}").
+    "python.terminal.activateEnvironment": false,
+
+    // Terminal de R en Windows (antes solo estaba configurado r.rterm.mac,
+    // que no aplica en este sistema). Usa la instalación R 4.5.2 de 64 bits.
+    "r.rterm.windows": "C:\\Program Files\\R\\R-4.5.2\\bin\\x64\\R.exe",
+
+    // Rterm.exe NO soporta bracketed paste (insertaría secuencias de escape
+    // literales). Debe quedar en false con la consola estándar de R.
+    "r.bracketedPaste": false
+}

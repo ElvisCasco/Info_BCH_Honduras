@@ -1,0 +1,80 @@
+---
+title: "Base de Datos Archivos Dinámicos"
+authors: 
+    - Gabriela Margoth López Gutierrez
+    - Elvis Teodoro Casco Alfaro
+format: 
+  html:
+    toc: true
+    toc-depth: 7
+    warnings: false
+    warning: false
+    message: false
+    echo: true
+    code-tools:
+      source: false
+      toggle: false
+      caption: none
+    code-fold: true
+keep-ipynb: true
+jupyter: julia-1.12
+---
+
+# Librerías y Funciones
+
+```{julia}
+# Usa un entorno de proyecto local y reproducible: las dependencias quedan
+# declaradas en Project.toml/Manifest.toml de esta carpeta. Instala lo que falte
+# y reconstruye el entorno exacto con instantiate().
+# (Dates es librería estándar; Pkg.add la declara como dependencia del proyecto.)
+import Pkg
+Pkg.activate(@__DIR__)
+paquetes_requeridos = ["Chain", "Conda", "CSV", "DataFrames", "Dates",
+                       "PyCall", "RCall", "XLSX"]
+deps = Pkg.project().dependencies
+for paquete in paquetes_requeridos
+    if !haskey(deps, paquete)
+        Pkg.add(paquete)
+    end
+end
+Pkg.instantiate()
+
+using Chain,Conda,CSV,DataFrames,Dates#,FileIO,GLM
+using PyCall,RCall,XLSX#,Plots,PrettyTables,StateSpaceModels
+
+wd = @__DIR__
+wd = wd * "/"
+
+include(wd * "functions/fn_process.jl");
+include(wd * "functions/fn_get_data.jl");
+PyCall.@pyinclude(wd * "functions/scrape_bch.py")
+```
+
+# Archivos
+
+Para obtener el archivo de Excel desde donde se extraen todas las series (`wd * "data/archivos.csv"`), ejecutar el procedimiento del archivo `scrape_bch.py` de la carpeta `functions`. En este archivo, en caso que genere errores, debe cambiarse la ruta, de acuerdo a la carpeta en que se encuentran los datos.
+
+```{julia}
+# Read Excel data
+# errores = [5,6,7]
+archivos = CSV.read(
+    wd * "data/archivos.csv",
+    DataFrames.DataFrame)
+```
+
+# Datos
+
+```{julia}
+df = join_dataframes()
+```
+
+# Datos: solo un archivo - OMA
+
+Este archivo contiene dos fechas: Emisión y Vencimiento, por lo que no tiene el mismo formato del resto.
+
+```{julia}
+df = get_oma()
+```
+
+```{julia}
+```
